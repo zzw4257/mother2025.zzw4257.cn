@@ -1,72 +1,242 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <title>徐影小姐姐の逆生长日记</title>  <!-- 💐改为网感标题 -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="preload" href="css/fonts/GreatVibes-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <script>
-    // 页面首次加载时跳转到动画页
-    if (!sessionStorage.getItem('hasVisited')) {
-      sessionStorage.setItem('hasVisited', 'true');
-      window.location.href = 'animation.html';
-    }
-  </script>
-</head>
-<body>
-  <audio id="bgMusic" loop>
-    <source src="sounds/sing.mp3" type="audio/mpeg">
-  </audio>
-  <div class="petal-bg"></div>
-  <header class="main-header">
-    <h1 class="main-title">🦸♀️冻龄大作战💅</h1>  <!-- 💐加入表情符号 -->
-    <div class="subtitle">影子节日快乐！</div>  <!-- 💐俏皮称呼 -->
-  </header>
-  <section class="blessing">
-    <h2>徐影·人间水蜜桃🍑</h2>  <!-- 💐网络流行比喻 -->
-    <p>
-      您这波颜值稳定输出十八年💯<br>  <!-- 💐游戏化表达 -->
-      是时候申请吉尼斯冻龄记录了🏆<br>
-      <span class="poem">"仙女教母在线营业，请查收您的小棉袄特供彩虹屁🌈"</span>  <!-- 💐网络热词 -->
-    </p>
-  </section>
-  <section class="photo-carousel">
-    <button class="carousel-btn left" onclick="prevPhoto()">左滑查收成长秘籍📖</button>  <!-- 💐日系文案 -->
-    <img id="mom-photo" src="images/mom1.jpg" alt="徐影妈妈" />
-    <button class="carousel-btn right" onclick="nextPhoto()">右滑解锁不老传说🔓</button>  <!-- 💐悬念式文案 -->
-  </section>
-  <button class="message-btn" onclick="showMessageBox()">点击领取专属红包🎁</button>  <!-- 💐互动感更强 -->
-  <footer>
-    <span>本页面由宇宙最甜幺儿独家冠名</span><br>  <!-- 💐综艺式声明 -->
-    <small>抽象文案来自deepseek(笑死)</small>  <!-- 💐呼应主题 -->
-  </footer>
-  <div id="message-box" class="hidden">
-    <div class="msg-title">影子，您的专属母亲节红包已送达！</div>
-    <div class="red-envelope">
-      <div class="envelope-icon">🧧</div>
-      <div class="blessing-text">愿您永远美丽、健康、快乐，笑容如春风常在，幸福如花瓣飘落！<br>母亲节快乐！</div>
-    </div>
-    <button class="receive-btn" onclick="hideMessageBox()">收下祝福</button>
-  </div>
-  <script src="js/main.js"></script>
-  <script>
-    // 尝试播放背景音乐
-    document.addEventListener('DOMContentLoaded', function() {
-      const bgMusic = document.getElementById('bgMusic');
-      
-      // 添加点击事件监听器到整个文档
-      document.addEventListener('click', function() {
-        bgMusic.play().catch(function(error) {
-          console.log("播放失败:", error);
-        });
-      }, { once: true }); // 只触发一次
-      
-      // 尝试自动播放
-      bgMusic.play().catch(function(error) {
-        console.log("自动播放失败:", error);
-      });
-    });
-  </script>
-</body>
-</html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>给妈妈的生日贺卡 · 2025.09.20</title>
+    <meta name="description" content="专属妈妈的生日贺卡：回忆时光、视频祝福、照片画廊与祝福墙" />
+    <!-- Tailwind (CDN) for rapid modern UI styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Animate.css for simple entrance animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" integrity="sha512-b7QKjZ8G0m3jM3f3t6v0E3Q7pC8cP9HqL7u2p7Rsu0A9W3nAQD1zS8oUuRr3SkGk9iGmDrNq7u1wqvP2WfL5mA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Local enhancements -->
+    <link rel="stylesheet" href="css/2025.css" />
+  </head>
+  <body class="bg-gradient-to-b from-purple-900 via-fuchsia-900 to-black text-white selection:bg-fuchsia-500/40">
+    <!-- 顶部声音提示栏：俏皮文案，点击可开启音乐 -->
+  <button id="soundTopPrompt" class="sound-topbar hidden" aria-label="点击开启音乐">没有声音？点一下吧 🎧</button>
+    <!-- 背景音乐（进入即尝试自动播放） -->
+    <audio id="bgm" loop preload="auto" autoplay playsinline muted>
+      <!-- 优先使用你提供的专属音乐（带有中文与冒号，提供编码与原始两种路径以增强兼容性） -->
+      <source src="assets/sounds/%E5%A4%B4%E5%8F%B7%E7%8E%A9%E5%AE%B6%EF%BC%9A%E5%BE%90%E5%BD%B1.mp3" type="audio/mpeg" />
+      <source src="assets/sounds/头号玩家：徐影.mp3" type="audio/mpeg" />
+      <!-- 兜底：仍保留老文件名，若找不到新歌可播放旧的 -->
+      <source src="assets/sounds/sing.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- 顶部导航 -->
+    <header class="sticky top-0 z-40 backdrop-blur bg-black/30 border-b border-white/10">
+      <nav class="container mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">💖</span>
+          <span class="font-semibold tracking-wide">徐影の时光礼赞 2025</span>
+        </div>
+        <div class="flex items-center gap-3 text-sm">
+          <a class="hover:text-fuchsia-300" href="#gallery">照片</a>
+          <a class="hover:text-fuchsia-300" href="#videos">视频</a>
+          <a class="hover:text-fuchsia-300" href="https://mother.zzw4257.cn" target="_blank" rel="noopener">更多回忆</a>
+          <a class="hover:text-fuchsia-300" href="#facts">荣誉与足迹</a>
+          <a class="hover:text-fuchsia-300" href="#wishes">祝福墙</a>
+          <a class="hover:text-fuchsia-300" href="animation.html" target="_blank" rel="noopener">经典动画 ▶</a>
+          <button id="toggleBgm" class="nav-btn" aria-pressed="false" title="播放/暂停音乐">🔊 音乐</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero 区域 -->
+    <section class="relative overflow-hidden">
+      <div class="container mx-auto px-4 py-16 md:py-24">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 class="text-4xl md:text-6xl font-bold leading-tight mb-6">妈，今天只想轻轻说：你真好</h2>
+            <p class="text-white/80 leading-relaxed mb-6">你把日子过成了光，
+              把难关都化成糖。我们在旁边，学着你的从容与热爱。</p>
+            <div class="flex flex-wrap gap-3">
+              <span class="pill">美丽</span>
+              <span class="pill">健康</span>
+              <span class="pill">快乐</span>
+              <span class="pill">从容</span>
+              <span class="pill">热爱</span>
+              <span class="pill">被爱</span>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="glow-card p-1 rounded-2xl">
+              <img src="assets/images/mom1.jpg" alt="mom" class="rounded-2xl w-full h-[360px] object-cover shadow-2xl" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 漂浮花瓣背景 -->
+      <div class="petal-bg pointer-events-none"></div>
+    </section>
+
+    <!-- 荣誉与足迹：根据真实经历浓缩展示 -->
+    <section id="facts" class="container mx-auto px-4 py-16">
+      <div class="section-title">荣誉与足迹 · 坚韧与热爱</div>
+      <div class="facts-grid">
+        <article class="fact-card">
+          <div class="fact-icon">🎗️</div>
+          <h3>与病抗争 · 浴火重生</h3>
+          <p>经历化疗仍保持乐观与从容，重启生活节奏，完成一次华丽回归。</p>
+          <div class="badge-group"><span class="badge">坚强</span><span class="badge">不服输</span></div>
+        </article>
+        <article class="fact-card">
+          <div class="fact-icon">♿</div>
+          <h3>残联副主席 · 扶弱助残</h3>
+          <p>以行动传递温度与专业，推动无障碍与关怀服务落地。</p>
+          <div class="badge-group"><span class="badge">担当</span><span class="badge">公益</span></div>
+        </article>
+        <article class="fact-card">
+          <div class="fact-icon">🏥</div>
+          <h3>曾在医院从业 · 专业与温度</h3>
+          <p>过去在专业与人情之间找平衡，把耐心与热爱落到细节里。</p>
+          <div class="badge-group"><span class="badge">专业</span><span class="badge">耐心</span></div>
+        </article>
+        <article class="fact-card">
+          <div class="fact-icon">🏛️</div>
+          <h3>政府岗位 · 服务与效率</h3>
+          <p>危机处理与协调能力俱佳，复杂事务中保持清晰与松弛。</p>
+          <div class="badge-group"><span class="badge">协调</span><span class="badge">执行力</span></div>
+        </article>
+        <article class="fact-card">
+          <div class="fact-icon">🤝</div>
+          <h3>交际圈 · 圆融而有边界</h3>
+          <p>既能温柔待人，也能在关键时刻果断出手，分寸感拿捏准确。</p>
+          <div class="badge-group"><span class="badge">圆融</span><span class="badge">分寸感</span></div>
+        </article>
+        <article class="fact-card">
+          <div class="fact-icon">👩‍👦</div>
+          <h3>母亲角色 · 宽容与守护</h3>
+          <p>对孩子包容与鼓励兼具，既给自由，也给靠得住的底气。</p>
+          <div class="badge-group"><span class="badge">包容</span><span class="badge">陪伴</span></div>
+        </article>
+        <article class="fact-card">
+          <div class="fact-icon">🔥</div>
+          <h3>性格 · 火辣而松弛</h3>
+          <p>能屈能伸，自尊自强；大方热烈，又从容有度。</p>
+          <div class="badge-group"><span class="badge">自尊自强</span><span class="badge">能屈能伸</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 照片画廊 -->
+    <section id="gallery" class="container mx-auto px-4 py-16">
+      <div class="section-title">照片画廊 · 每一瞬都是主角</div>
+      <div class="snap-x overflow-x-auto flex gap-4 pb-4">
+        <!-- 使用已有 assets/images -->
+        <div class="card snap-start"><img src="assets/images/mom1.jpg" alt="1" /></div>
+        <div class="card snap-start"><img src="assets/images/mom2.jpg" alt="2" /></div>
+        <div class="card snap-start"><img src="assets/images/mom3.jpg" alt="3" /></div>
+        <div class="card snap-start"><img src="assets/images/mom4.jpg" alt="4" /></div>
+        <div class="card snap-start"><img src="assets/images/mom5.jpg" alt="5" /></div>
+        <div class="card snap-start"><img src="assets/images/mom6.jpg" alt="6" /></div>
+        <div class="card snap-start"><img src="assets/images/mom7.jpg" alt="7" /></div>
+        <div class="card snap-start"><img src="assets/images/mom8.jpg" alt="8" /></div>
+        <div class="card snap-start"><img src="assets/images/mom9.jpg" alt="9" /></div>
+        <div class="card snap-start"><img src="assets/images/mom10.jpg" alt="10" /></div>
+        <div class="card snap-start"><img src="assets/images/mom11.jpg" alt="11" /></div>
+        <div class="card snap-start"><img src="assets/images/mom12.jpg" alt="12" /></div>
+        <div class="card snap-start"><img src="assets/images/mom13.jpg" alt="13" /></div>
+        <div class="card snap-start"><img src="assets/images/mom14.jpg" alt="14" /></div>
+        <div class="card snap-start"><img src="assets/images/mom15.jpg" alt="15" /></div>
+      </div>
+    </section>
+
+    <!-- 视频区 -->
+    <section id="videos" class="container mx-auto px-4 py-16">
+      <div class="section-title">视频祝福 · 记录热爱与闪光</div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2">
+          <div class="glow-card p-2 rounded-2xl">
+            <div class="video-portrait">
+              <video id="player" class="w-full h-full bg-black rounded-xl" controls playsinline webkit-playsinline preload="metadata" poster="assets/images/mom5.jpg" aria-describedby="videoDesc">
+              <!-- 如有本地视频，将文件放入 assets/videos/ 并替换为真实文件名 -->
+              <source id="playerSourceMp4" src="assets/videos/%E6%97%B6%E5%85%89%E5%88%87%E7%89%87.mp4" type="video/mp4" />
+              <!-- 字幕与音频描述轨道（可选，若无对应文件，可后续补充） -->
+              <track kind="captions" srclang="zh" label="中文字幕" src="assets/videos/timeline.vtt" />
+              <track kind="descriptions" srclang="zh" label="音频描述" src="assets/videos/timeline-desc.vtt" />
+              您的浏览器不支持视频播放。
+              </video>
+            </div>
+            <p id="videoDesc" class="sr-only">家庭视频精选：记录生活小美好、生日现场与旅行片段</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div class="thumb" data-src="assets/videos/%E6%97%B6%E5%85%89%E5%88%87%E7%89%87.mp4">
+            <img src="assets/images/mom4.jpg" alt="时光切片" />
+            <div class="thumb-title">时光切片 · 真实记录</div>
+          </div>
+          <div class="thumb" data-src="assets/videos/party.mp4">
+            <img src="assets/images/mom7.jpg" alt="片段2" />
+            <div class="thumb-title">片段二 · 生日现场</div>
+          </div>
+        </div>
+      </div>
+      <p class="mt-3 text-xs text-white/50">提示：若未看到视频，请将您的家庭视频复制到 <code>assets/videos/</code> 下，并与上方文件名保持一致。</p>
+    </section>
+
+    <!-- 外链：更多回忆 -->
+    <section id="more" class="container mx-auto px-4 py-16">
+      <div class="section-title">更多回忆</div>
+      <p class="text-white/80">点击访问我们的经典站点，更多故事都在这里：</p>
+      <a class="inline-block mt-4 px-5 py-3 rounded-lg bg-fuchsia-500 hover:bg-fuchsia-400 text-black font-semibold shadow-lg shadow-fuchsia-500/30" href="https://mother.zzw4257.cn" target="_blank" rel="noopener">进入 mother.zzw4257.cn</a>
+    </section>
+
+    <!-- 祝福墙：更密集的祝福词云/瀑布流 -->
+    <section id="wishes" class="container mx-auto px-4 py-16">
+      <div class="section-title">祝福墙 · 一整墙的偏爱</div>
+      <div class="wishes-grid">
+        <div class="wish">愿你眼里总有光</div>
+        <div class="wish">愿你所念皆如愿</div>
+        <div class="wish">愿你岁岁常欢愉</div>
+        <div class="wish">永远被世界温柔相待</div>
+        <div class="wish">每天都被偏爱</div>
+        <div class="wish">健康到100岁</div>
+        <div class="wish">笑容像春风一样</div>
+        <div class="wish">身心都自由</div>
+        <div class="wish">爱意永不打烊</div>
+        <div class="wish">烦恼会溜走</div>
+        <div class="wish">梦想都发芽</div>
+        <div class="wish">所有时刻都被好好拥抱</div>
+      </div>
+    </section>
+
+    <footer class="py-10 text-center text-white/60 border-t border-white/10">
+      <div class="container mx-auto px-4">
+        <div>独家策划：你的小棉袄</div>
+        <div class="text-xs mt-2">经典版请访问 <a class="text-fuchsia-300 hover:underline" href="2024-base/index.html">2024-base/index.html</a></div>
+      </div>
+    </footer>
+
+    <!-- 浮动红包入口 -->
+    <button id="btnHongbao" class="hongbao-btn" aria-haspopup="dialog" aria-controls="hongbaoModal" title="打开红包">🧧 领红包</button>
+
+    <!-- 红包弹窗（复杂样式） -->
+    <dialog id="hongbaoModal" class="modal hidden" aria-labelledby="hbTitle">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-body">
+        <button class="modal-close" data-close aria-label="关闭">✕</button>
+        <div class="hongbao">
+          <div class="hb-lid"></div>
+          <div class="hb-pocket">
+            <h3 id="hbTitle">给影子的专属红包</h3>
+            <p class="hb-sub">把好运与健康都装进来，今天全部送给你</p>
+            <button id="hbOpen" class="hb-open">打开红包</button>
+            <div id="hbContent" class="hb-content hidden">
+              <div class="hb-amount">¥ 9,999</div>
+              <div class="hb-bless">愿你身心自在，笑容常在，
+                走过风雨都能变甜。</div>
+              <button class="hb-receive" data-close>收下祝福</button>
+            </div>
+          </div>
+        </div>
+        <div id="confetti" class="confetti-layer"></div>
+      </div>
+    </dialog>
+
+    <script src="js/main2025.js"></script>
+
+    
+  </body>
+  </html>
